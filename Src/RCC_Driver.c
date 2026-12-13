@@ -1,6 +1,8 @@
 #include "RCC_Driver.h"
 #include "FLASH_Driver.h"
 #include "PWR_Driver.h"
+#include "stm32f412xG.h"
+#include "stm32f412xg_macros.h"
 
 #define SYSTEM_CLOCK_HZ    100000000UL
 
@@ -122,6 +124,9 @@ void RCC_Config_HSE_SystemClock(void){
     RCC->CFGR &= ~RCC_CFGR_PPRE2_MASK;
     RCC->CFGR |=  RCC_CFGR_PPRE2_DIV1;
 
+    /* Configure PLLI2S clock */
+    RCC_Config_PLLI2S_Clock();
+
     // 7. Enable PLL
     RCC->CR |= RCC_CR_PLLON;
 
@@ -134,6 +139,46 @@ void RCC_Config_HSE_SystemClock(void){
 
     // 10. Wait until PLL is selected
     while ((RCC->CFGR & RCC_CFGR_SWS_MASK) != RCC_CFGR_SWS_PLL);
+}
+
+void RCC_Config_PLLI2S_Clock(void)
+{
+    /* 1. Disable PLLI2S */
+    RCC->CR &= ~RCC_CR_PLLI2SON_Msk;
+
+    /* 2. Wait until PLLI2S is disabled */
+    while (RCC->CR & RCC_CR_PLLI2SRDY_Msk);
+
+    /* 3. Select PLLI2S input clock source */
+    RCC->PLLI2SCFGR &= ~RCC_PLLI2SCFGR_SRC_Msk;
+
+    /* 4. Configure PLLI2SM = 5 */
+    RCC->PLLI2SCFGR &= ~RCC_PLLI2SCFGR_M_Msk;
+    RCC->PLLI2SCFGR |= (5U << RCC_PLLI2SCFGR_M_Pos);
+
+    /* 5. Configure PLLI2SN = 128 */
+    RCC->PLLI2SCFGR &= ~RCC_PLLI2SCFGR_N_Msk;
+    RCC->PLLI2SCFGR |= (128U << RCC_PLLI2SCFGR_N_Pos);
+
+    /* 6. Configure PLLI2SQ = 4 */
+    RCC->PLLI2SCFGR &= ~RCC_PLLI2SCFGR_Q_Msk;
+    RCC->PLLI2SCFGR |= (4U << RCC_PLLI2SCFGR_Q_Pos);
+
+    /* 7. Configure PLLI2SR = 5 */
+    RCC->PLLI2SCFGR &= ~RCC_PLLI2SCFGR_R_Msk;
+    RCC->PLLI2SCFGR |= (5U << RCC_PLLI2SCFGR_R_Pos);
+
+    /* 8. Select PLLI2S_R clock for APB1 I2S peripherals */
+    RCC->DCKCFGR &= ~RCC_DCKCFGR_I2S1SRC_Msk;
+
+    /* 9. Select PLLI2S_R clock for APB2 I2S peripherals */
+    RCC->DCKCFGR &= ~RCC_DCKCFGR_I2S2SRC_Msk;
+
+    /* 10. Enable PLLI2S */
+    RCC->CR |= RCC_CR_PLLI2SON_Msk;
+
+    /* 11. Wait until PLLI2S is ready */
+    while (!(RCC->CR & RCC_CR_PLLI2SRDY_Msk));
 }
 
 void RCC_Enable_SYSCFG(void){ RCC->APB2ENR |= SYSCFG_EN; }
@@ -308,3 +353,37 @@ void RCC_Disable_ADC1(ADC_RegDef_T *ADCx){
 	}
 
 }
+
+
+void RCC_Enable_I2S(I2S_RegDef_t *I2Sx){
+	if(I2Sx == I2S1){ RCC->APB2ENR |= RCC_I2S_EN_1;
+
+	}else if(I2Sx == I2S2){ RCC->APB1ENR |= RCC_I2S_EN_2;
+
+	}else if(I2Sx == I2S3){ RCC->APB1ENR |= RCC_I2S_EN_3;
+
+	}else if(I2Sx == I2S4){ RCC->APB2ENR |= RCC_I2S_EN_4;
+
+	}else if(I2Sx == I2S5){ RCC->APB2ENR |= RCC_I2S_EN_5;
+
+	}else{
+	}
+}
+
+
+void RCC_Disable_I2S(I2S_RegDef_t *I2Sx)
+{
+    if(I2Sx == I2S1){  RCC->APB2ENR &= ~RCC_I2S_EN_1;
+
+    }else if(I2Sx == I2S2){  RCC->APB1ENR &= ~RCC_I2S_EN_2;
+
+    }else if(I2Sx == I2S3){ RCC->APB1ENR &= ~RCC_I2S_EN_3;
+
+    }else if(I2Sx == I2S4){ RCC->APB2ENR &= ~RCC_I2S_EN_4;
+
+    }else if(I2Sx == I2S5){ RCC->APB2ENR &= ~RCC_I2S_EN_5;
+
+    }else{
+    }
+}
+

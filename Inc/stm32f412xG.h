@@ -64,7 +64,17 @@
 #define TIM2_BASE_ADDR                    	0x40000000U  /* TIM2 peripheral base address */
 #define ADC1_BASE_ADDR                    	0x40012000U  /* ADC1 peripheral base address */
 
+#define I2S1_BASE_ADDR                      0x40013000U
+#define I2S2_BASE_ADDR                      0x40003800U
+#define I2S3_BASE_ADDR                      0x40003C00U
+#define I2S4_BASE_ADDR                      0x40013400U
+#define I2S5_BASE_ADDR                      0x40015000U
 
+#define ADC_CSR_OFFSET                      0x300U
+#define ADC_CCR_OFFSET                      0x304U
+
+#define ADC_CSR_ADDRESS                     (ADC1_BASE_ADDR + ADC_CSR_OFFSET)
+#define ADC_CCR_ADDRESS                     (ADC1_BASE_ADDR + ADC_CCR_OFFSET)
 /*@brief Peripheral Related Structure declaration
  *@note  Peripheral Register Mapping Macro (a preprocessor macro using a pointer type cast).
  *
@@ -90,6 +100,14 @@
 #define GPIOG                               ((GPIO_RegDef_T *)GPIOG_BASE_ADDR)    /* GPIOG register mapping */
 #define GPIOH                               ((GPIO_RegDef_T *)GPIOH_BASE_ADDR)    /* GPIOH register mapping */
 
+
+
+/*ADC CSR AND CCR Register mapping*/
+#define ADC_CSR_OFFSET                      0x300U
+#define ADC_CCR_OFFSET                      0x304U
+
+#define ADC_CSR_ADDRESS                     (ADC1_BASE_ADDR + ADC_CSR_OFFSET)	/* ADC_CSR_ADDRESS*/
+#define ADC_CCR_ADDRESS                     (ADC1_BASE_ADDR + ADC_CCR_OFFSET)	/* ADC_CCR_ADDRESS*/
 /* I2C peripheral register mappings */
 #define I2C_1                               ((I2C_RegDef_T *)I2C1_BASE_ADDR)     /* I2C1 register mapping */
 #define I2C_2                               ((I2C_RegDef_T *)I2C2_BASE_ADDR)     /* I2C2 register mapping */
@@ -118,6 +136,8 @@
 #define NVIC_IABRx_BASE                     ((volatile uint32_t *)0xE000E300U)    /* Interrupt Active Bit Registers */
 #define NVIC_IPRx_BASE                      ((volatile uint8_t *)0xE000E400U)     /* Interrupt Priority Registers */
 
+
+
 /* USART peripheral register mappings */
 #define USART1                              ((USART_RegDef_T *)USART1_BASE_ADDR)  /* USART1 register mapping */
 #define USART2                              ((USART_RegDef_T *)USART2_BASE_ADDR)  /* USART2 register mapping */
@@ -133,6 +153,12 @@
 
 
 
+
+#define I2S1 ((I2S_RegDef_t *) I2S1_BASE_ADDR)
+#define I2S2 ((I2S_RegDef_t *) I2S2_BASE_ADDR)
+#define I2S3 ((I2S_RegDef_t *) I2S3_BASE_ADDR)
+#define I2S4 ((I2S_RegDef_t *) I2S4_BASE_ADDR)
+#define I2S5 ((I2S_RegDef_t *) I2S5_BASE_ADDR)
 /**
  * @brief   Peripheral register structure forward declarations.
  *
@@ -331,4 +357,18 @@ typedef struct {
 
 }ADC_RegDef_T;
 
+
+typedef struct
+{
+    Reg32_T CR1;       /* 0x00 */
+    Reg32_T CR2;       /* 0x04 */
+    Reg32_T SR;        /* 0x08 */
+    Reg32_T DR;        /* 0x0C */
+    Reg32_T CRCPR;     /* 0x10 */
+    Reg32_T RXCRCR;    /* 0x14 */
+    Reg32_T TXCRCR;    /* 0x18 */
+    Reg32_T I2SCFGR;   /* 0x1C */
+    Reg32_T I2SPR;     /* 0x20 */
+
+} I2S_RegDef_t;
 #endif

@@ -73,6 +73,12 @@ typedef volatile uint8_t  Reg8_T;
 #define HSE_ON							 (1 << 16U)
 #define HSE_RDY		 					 (1 << 17U)
 
+#define RCC_I2S_EN_1    				 (1U << 12U)
+#define RCC_I2S_EN_2    				 (1U << 14U)
+#define RCC_I2S_EN_4    				 (1U << 13U)
+#define RCC_I2S_EN_3    				 (1U << 15U)
+#define RCC_I2S_EN_5    				 (1U << 20U)
+
 /**
  * @brief   RCC clock configuration and prescaler macros.
  *
@@ -161,6 +167,42 @@ typedef volatile uint8_t  Reg8_T;
 /* Prescaler encoding thresholds */
 #define RCC_CFGR_HPRE_DIV2_ENCODING  		8U
 #define RCC_CFGR_PPRE_DIV2_ENCODING   		4U
+
+/* RCC_CR */
+#define RCC_CR_PLLI2SON_Pos    				26U
+#define RCC_CR_PLLI2SON_Msk    				(1U << RCC_CR_PLLI2SON_Pos)
+
+#define RCC_CR_PLLI2SRDY_Pos   				27U
+#define RCC_CR_PLLI2SRDY_Msk   				(1U << RCC_CR_PLLI2SRDY_Pos)
+
+/* RCC_PLLI2SCFGR */
+#define RCC_PLLI2SCFGR_M_Pos                0U
+#define RCC_PLLI2SCFGR_M_Msk                (0x3FU << RCC_PLLI2SCFGR_M_Pos)
+
+#define RCC_PLLI2SCFGR_N_Pos                6U
+#define RCC_PLLI2SCFGR_N_Msk                (0x1FFU << RCC_PLLI2SCFGR_N_Pos)
+
+#define RCC_PLLI2SCFGR_SRC_Pos              22U
+#define RCC_PLLI2SCFGR_SRC_Msk              (0x1U << RCC_PLLI2SCFGR_SRC_Pos)
+
+#define RCC_PLLI2SCFGR_Q_Pos                24U
+#define RCC_PLLI2SCFGR_Q_Msk                (0xFU << RCC_PLLI2SCFGR_Q_Pos)
+
+#define RCC_PLLI2SCFGR_R_Pos                28U
+#define RCC_PLLI2SCFGR_R_Msk                (0x7U << RCC_PLLI2SCFGR_R_Pos)
+
+/* RCC_DCKCFGR */
+#define RCC_DCKCFGR_I2S1SRC_Pos             25U
+#define RCC_DCKCFGR_I2S1SRC_Msk             (0x3U << RCC_DCKCFGR_I2S1SRC_Pos)
+
+#define RCC_DCKCFGR_I2S2SRC_Pos             27U
+#define RCC_DCKCFGR_I2S2SRC_Msk             (0x3U << RCC_DCKCFGR_I2S2SRC_Pos)
+
+
+
+
+/**/
+
 
 /**
  * @brief   GPIO bit-mask and shift configuration macros.
@@ -496,5 +538,117 @@ typedef volatile uint8_t  Reg8_T;
 /*ADC_DR macros related macros for the ADC1 Peripheral*/
 #define ADC_DR_DATA				           (0xFFFF << 0)
 
+
+/************************************************************
+ * SPI_I2SCFGR - SPI/I2S Configuration Register
+ * Address Offset: 0x1C
+ * Reset Value   : 0x00000000
+ ************************************************************/
+
+/* Bit 12: Asynchronous start enable */
+#define SPI_I2SCFGR_ASTREN_Pos     12U
+#define SPI_I2SCFGR_ASTREN_Msk     (0x1U << SPI_I2SCFGR_ASTREN_Pos)
+
+/* Bit 11: I2S mode selection */
+#define SPI_I2SCFGR_I2SMOD_Pos     11U
+#define SPI_I2SCFGR_I2SMOD_Msk     (0x1U << SPI_I2SCFGR_I2SMOD_Pos)
+
+/* Bit 10: I2S enable */
+#define SPI_I2SCFGR_I2SE_Pos       10U
+#define SPI_I2SCFGR_I2SE_Msk       (0x1U << SPI_I2SCFGR_I2SE_Pos)
+
+/* Bits 9:8: I2S configuration mode */
+#define SPI_I2SCFGR_I2SCFG_Pos     8U
+#define SPI_I2SCFGR_I2SCFG_Msk     (0x3U << SPI_I2SCFGR_I2SCFG_Pos)
+
+/* Bit 7: PCM frame synchronization */
+#define SPI_I2SCFGR_PCMSYNC_Pos    7U
+#define SPI_I2SCFGR_PCMSYNC_Msk    (0x1U << SPI_I2SCFGR_PCMSYNC_Pos)
+
+/* Bits 5:4: I2S standard selection */
+#define SPI_I2SCFGR_I2SSTD_Pos     4U
+#define SPI_I2SCFGR_I2SSTD_Msk     (0x3U << SPI_I2SCFGR_I2SSTD_Pos)
+
+/* Bit 3: Clock polarity */
+#define SPI_I2SCFGR_CKPOL_Pos      3U
+#define SPI_I2SCFGR_CKPOL_Msk      (0x1U << SPI_I2SCFGR_CKPOL_Pos)
+
+/* Bits 2:1: Data length */
+#define SPI_I2SCFGR_DATLEN_Pos     1U
+#define SPI_I2SCFGR_DATLEN_Msk     (0x3U << SPI_I2SCFGR_DATLEN_Pos)
+
+/* Bit 0: Channel length */
+#define SPI_I2SCFGR_CHLEN_Pos      0U
+#define SPI_I2SCFGR_CHLEN_Msk      (0x1U << SPI_I2SCFGR_CHLEN_Pos)
+
+/************************************************************
+ * SPI_I2SPR - I2S Prescaler Register
+ * Address Offset: 0x20
+ * Reset Value   : 0x00000002
+ ************************************************************/
+
+/* Bits 7:0: I2S linear prescaler */
+#define SPI_I2SPR_I2SDIV_Pos     0U
+#define SPI_I2SPR_I2SDIV_Msk     (0xFFU << SPI_I2SPR_I2SDIV_Pos)
+
+/* Bit 8: Odd prescaler factor */
+#define SPI_I2SPR_ODD_Pos        8U
+#define SPI_I2SPR_ODD_Msk        (0x1U << SPI_I2SPR_ODD_Pos)
+
+/* Bit 9: Master clock output enable */
+#define SPI_I2SPR_MCKOE_Pos      9U
+#define SPI_I2SPR_MCKOE_Msk      (0x1U << SPI_I2SPR_MCKOE_Pos)
+
+/************************************************************
+ * SPI_SR - SPI/I2S Status Register
+ * Address Offset: 0x08
+ * Reset Value   : 0x00000002
+ ************************************************************/
+
+/* Bit 0: Receive buffer not empty */
+#define SPI_SR_RXNE_Pos       0U
+#define SPI_SR_RXNE_Msk       (0x1U << SPI_SR_RXNE_Pos)
+
+/* Bit 1: Transmit buffer empty */
+#define SPI_SR_TXE_Pos        1U
+#define SPI_SR_TXE_Msk        (0x1U << SPI_SR_TXE_Pos)
+
+/* Bit 2: Channel side */
+#define SPI_SR_CHSIDE_Pos     2U
+#define SPI_SR_CHSIDE_Msk     (0x1U << SPI_SR_CHSIDE_Pos)
+
+/* Bit 3: Underrun flag */
+#define SPI_SR_UDR_Pos        3U
+#define SPI_SR_UDR_Msk        (0x1U << SPI_SR_UDR_Pos)
+
+/* Bit 4: CRC error flag */
+#define SPI_SR_CRCERR_Pos     4U
+#define SPI_SR_CRCERR_Msk     (0x1U << SPI_SR_CRCERR_Pos)
+
+/* Bit 5: Mode fault */
+#define SPI_SR_MODF_Pos       5U
+#define SPI_SR_MODF_Msk       (0x1U << SPI_SR_MODF_Pos)
+
+/* Bit 6: Overrun flag */
+#define SPI_SR_OVR_Pos        6U
+#define SPI_SR_OVR_Msk        (0x1U << SPI_SR_OVR_Pos)
+
+/* Bit 7: Busy flag */
+#define SPI_SR_BSY_Pos        7U
+#define SPI_SR_BSY_Msk        (0x1U << SPI_SR_BSY_Pos)
+
+/* Bit 8: Frame format error */
+#define SPI_SR_FRE_Pos        8U
+#define SPI_SR_FRE_Msk        (0x1U << SPI_SR_FRE_Pos)
+
+/************************************************************
+ * SPI_DR - SPI/I2S Data Register
+ * Address Offset: 0x0C
+ * Reset Value   : 0x00000000
+ ************************************************************/
+
+/* Bits 15:0: Data register */
+#define SPI_DR_DR_Pos         0U
+#define SPI_DR_DR_Msk         (0xFFFFU << SPI_DR_DR_Pos)
 
 #endif /* STM32F412XG_MACROS_H_ */
